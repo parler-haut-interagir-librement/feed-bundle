@@ -1,8 +1,33 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/feed-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.1-alpha - 2026-12-01
+
+### Changed
+
+- The development requirements accept `phil/content-bundle` 0.4, the minor version of its main branch and no earlier
+  one, so that the package installs on its own beside that bundle.
+- Requires `symfony/serializer`, `symfony/property-access` and `symfony/property-info` 8.2: the feeds read their query
+  string with `#[MapQueryString]`, and need the Serializer of FrameworkBundle, on whenever `symfony/serializer` is
+  installed.
+- A feed reads `?page=` into `PageQuery` with `#[MapQueryString]` and `skip_invalid_attributes`: `?page=1` and a value
+  that is not a whole number (`?page=abc`, `?page=0`, `?page[]=2`) serve the first page instead of answering 404, a page
+  above 1 000 reads as the 1 000th, and a page past the last still answers 404.
+
+### Security
+
+- Requires `phil/publishing` 0.1.1-alpha, which no longer accepts the vulnerable versions of its own dependencies;
+  earlier versions are no longer accepted.
+- Requires `phil/safe-http` 0.2.5-alpha, which refuses a redirect from HTTPS to HTTP and keeps the secrets of an address
+  out of its error messages, and no longer accepts the vulnerable versions of its own dependencies; earlier versions are
+  no longer accepted.
+- Requires `phil/url` 0.1.2-alpha, which reads a path as a browser opens it, so that `..` and its encodings no longer
+  get past an allowed prefix; earlier versions are no longer accepted.
 
 ## 0.1.0-alpha - 2026-11-24
 

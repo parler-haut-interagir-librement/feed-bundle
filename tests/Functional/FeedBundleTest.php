@@ -20,7 +20,6 @@ use Phil\Url\Url;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Messenger\Envelope;
-use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Twig\Environment;
 
@@ -79,10 +78,22 @@ final class FeedBundleTest extends WebTestCase
     {
         $client = self::createClient(server: self::SERVER);
 
-        foreach (['/feeds/nope.atom', '/feeds/news.xml', '/feeds/News.atom', '/feeds/news.atom?page=3', '/feeds/news.atom?page=1', '/feeds/news.atom?page=02', '/feeds/news.atom?page=1001', '/feeds/news.atom?page=x', '/feeds/news.atom?page[]=2', '/feeds/quiet.atom?page=2'] as $path) {
+        foreach (['/feeds/nope.atom', '/feeds/news.xml', '/feeds/News.atom', '/feeds/news.atom?page=3', '/feeds/news.atom?page=1001', '/feeds/news.atom?page=99999', '/feeds/quiet.atom?page=2'] as $path) {
             $client->request('GET', $path);
             self::assertResponseStatusCodeSame(404, $path);
         }
+
+        $client->request('GET', '/feeds/news.atom');
+        $first = (string) $client->getResponse()->getContent();
+
+        foreach (['1', 'x', 'abc', '-3', '0', '', '[]=2'] as $page) {
+            $client->request('GET', '/feeds/news.atom?page'.('[' === ($page[0] ?? '') ? $page : '='.$page));
+            self::assertResponseIsSuccessful('not a page, the first: '.$page);
+            self::assertSame($first, $client->getResponse()->getContent());
+        }
+
+        $client->request('GET', '/feeds/news.atom?page=02');
+        self::assertResponseIsSuccessful('a page written with a zero first is that page');
 
         $client->request('POST', '/feeds/news.atom');
         self::assertResponseStatusCodeSame(405);
@@ -164,9 +175,8 @@ final class FeedBundleTest extends WebTestCase
         $dispatcher->dispatch(new PageRetired(Url::fromString('https://example.com/news/1'), 'en', true, 'news:1'));
         $dispatcher->dispatch(new PagePublished(Url::fromString('https://example.com/about'), 'en', true, 'page:about'));
 
-        $transport = self::getContainer()->get('messenger.transport.async');
-        self::assertInstanceOf(InMemoryTransport::class, $transport);
-        $messages = array_map(static fn (Envelope $envelope): object => $envelope->getMessage(), $transport->getSent());
+        self::assertQueuedMessageCount(2, 'async', AnnounceFeedUpdate::class);
+        $messages = array_map(static fn (Envelope $envelope): object => $envelope->getMessage(), self::getQueuedMessages('async'));
         self::assertEquals([new AnnounceFeedUpdate('news'), new AnnounceFeedUpdate('news')], $messages);
     }
 
@@ -179,9 +189,7 @@ final class FeedBundleTest extends WebTestCase
         self::assertInstanceOf(EventDispatcherInterface::class, $dispatcher);
         $dispatcher->dispatch(new PagePublished(Url::fromString('https://example.com/news/3'), 'en', true, 'news:3'));
 
-        $transport = self::getContainer()->get('messenger.transport.async');
-        self::assertInstanceOf(InMemoryTransport::class, $transport);
-        self::assertSame([], $transport->getSent());
+        self::assertQueuedMessageCount(0, 'async');
     }
 
     public function testOnlyTheConfiguredFormatsAreServed(): void
