@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c9e4b293b6b8407dfd32b08cc3524a66542154d5923d5e4f690e72496b2a4857 -->
+<!-- phil-dev source-sha256=28afc64eea98646cdb3cf6a2132db7d70740058f1cd848de2ef786e62d0aae52 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,15 @@ Tous les changements notables de `phil/feed-bundle` sont consignés dans ce fich
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.2-alpha - 2026-12-11
 
-La prochaine version est la 0.1.1-alpha.
+### Modifié
+
+- Exige `phil/safe-http` 0.3.0-alpha et `phil/url` 0.1.6-alpha, publiées en même temps que cette version ; les versions
+  antérieures ne sont plus acceptées.
+- Accepte `phil/safe-http` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+
+## 0.1.1-alpha - 2026-12-01
 
 ### Modifié
 
