@@ -6,6 +6,23 @@ All notable changes to `phil/feed-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2026-12-15
+
+### Security
+
+- A content feed no longer shows the HTML body of its contents unless the application decides it (audit P-7): the
+  feed is public and cached by shared caches, whatever the content's page asks of its readers. The new `syndication`
+  of a content feed is `summary` by default — the title, the summary, the address and the date —, `full` to add the
+  body, or the id of a service implementing `SyndicationPolicy`, which decides for each content: `Excluded`,
+  `Summary` or `Full`. A feed that showed the bodies sets `syndication: full` to keep them.
+- Requires `phil/safe-http` 0.5.0-alpha, released beside this version with its security fixes (credentials kept on the
+  first origin across redirects, host lookup bounded by the timeout); earlier versions are no longer accepted. A host
+  that resolves to no address now fails as unreachable rather than refused.
+
+### Changed
+
+- Accepts `phil/url` 0.2, the minor version its main branch opens, as well as 0.1.6.
+
 ## 0.1.2-alpha - 2026-12-11
 
 ### Changed

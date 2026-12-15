@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=28afc64eea98646cdb3cf6a2132db7d70740058f1cd848de2ef786e62d0aae52 -->
+<!-- phil-dev source-sha256=572e988dc36676351d2f492f2760ed47179dac6eff50579d350831402d25712b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/feed-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.3-alpha - 2026-12-15
+
+### Sécurité
+
+- Un flux de contenus ne montre plus le corps HTML de ses contenus sans une décision de l'application (audit P-7) : le
+  flux est public et gardé par les caches partagés, quoi que la page du contenu demande à ses lecteurs. La nouvelle
+  clé `syndication` d'un flux de contenus vaut `summary` par défaut — le titre, le résumé, l'adresse et la date —,
+  `full` pour ajouter le corps, ou l'identifiant d'un service qui implémente `SyndicationPolicy` et décide pour chaque
+  contenu : `Excluded`, `Summary` ou `Full`. Un flux qui montrait les corps passe `syndication: full` pour les garder.
+- Exige `phil/safe-http` 0.5.0-alpha, publiée en même temps que cette version avec ses correctifs de sécurité
+  (identifiants gardés sur la première origine d'une redirection, résolution du nom bornée par le délai) ; les versions
+  antérieures ne sont plus acceptées. Un hôte sans adresse échoue maintenant comme injoignable plutôt que refusé.
+
+### Modifié
+
+- Accepte `phil/url` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.6.
 
 ## 0.1.2-alpha - 2026-12-11
 
