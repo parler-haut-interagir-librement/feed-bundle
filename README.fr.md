@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=73a120db1363a8d56d0ec4de8ed598d18dbd09ca5a1d947edef68cdd05b79709 -->
+<!-- phil-dev source-sha256=b2b3af559a2de438fac4ffd726a58d3c94bcd4abca0527baaa3bb5d05fad383d -->
 # phil/feed-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/feed-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/feed-bundle)
 
 **Atom, RSS et JSON Feed pour des nouvelles, des contenus ou des événements, écrits à partir d'une seule liste, annoncés
 dans les pages, mis en cache par HTTP et signalés aux concentrateurs WebSub.**
@@ -109,7 +111,7 @@ final readonly class NewsFeed implements FeedSource
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente avec mbstring et XMLWriter, Symfony 8.2 ou une version plus récente, Twig 3.21 ou
+PHP 8.5 ou une version plus récente avec mbstring et XMLWriter, Symfony 8.2.2 ou une version plus récente, Twig 3.21 ou
 une version plus récente.
 
 ## Contribuer
