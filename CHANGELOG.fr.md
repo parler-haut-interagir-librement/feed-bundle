@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=93b102a23e6cd7b8e2a0850822f5382b11e7634df10fcf43ecc56ea1225ca8c5 -->
+<!-- phil-dev source-sha256=730b681183ff402c5b3b1a8906a2c6b4007dbe083e27a92a9bd7a09013190b3e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/feed-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.6-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/content-bundle` 0.5, la version mineure publiée le 2026-12-18, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.1.5-alpha - 2026-12-18
 
