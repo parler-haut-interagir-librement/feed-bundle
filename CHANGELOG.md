@@ -6,6 +6,19 @@ All notable changes to `phil/feed-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.8-alpha - 2027-01-01
+
+### Changed
+
+- The development requirements take `phil/content-bundle` 0.6, the minor version released with it, and no earlier one.
+- The development requirements accept `phil/content-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+
+### Fixed
+
+- A page number of the query string too large for an integer, `?page=99999999999999999999`, reads as the furthest page
+  again: the Serializer of Symfony 8.2.3 refuses it, and the first page was shown.
+
 ## 0.1.7-alpha - 2026-12-26
 
 ### Changed

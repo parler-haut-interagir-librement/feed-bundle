@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8bfb7e600b431c4fea2dff99c9a5b35bb4c38eeaeff27d38856b2dbffc20e50b -->
+<!-- phil-dev source-sha256=0a5ce0268dbe49c41017631b3e9db8b3b72287687003a06bf1dacaa3a2a00fc8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/feed-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.8-alpha - 2027-01-01
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/content-bundle` 0.6, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+- Les dépendances de développement acceptent `phil/content-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+
+### Corrigé
+
+- Un numéro de page trop grand pour un entier dans l'adresse, `?page=99999999999999999999`, se lit de nouveau comme la
+  page la plus lointaine : le Serializer de Symfony 8.2.3 le refuse, et la première page s'affichait.
 
 ## 0.1.7-alpha - 2026-12-26
 
